@@ -34,6 +34,7 @@
     file-removed-label = •
     file-renamed-label = •
     navigate-regex = ^•
+    experimental = true
 
 [delta "tui"]
     file-header = stat
@@ -43,7 +44,7 @@
     log-args = --pretty=commit-format
     show-args = --pretty=commit-format-full
     commit-regex = ^(▸|commit )
-    recent-commits-limit = 0
+    recent-commits-limit = 5
     stash-list-limit = 0
     alt-editor = wormhole open
     view = diff git diff {commit}...
@@ -60,6 +61,7 @@
     feature-key = side-by-side S
     feature-key = comments-compact W
     feature-key = difftastic (
+    picker-selection-line-style = normal "#1a2530"
     pr-summary-style = bold blue    
 
 [delta "dan-light"]
