@@ -249,7 +249,7 @@ dan_openable_command = { program = "/bin/sh", args = ['-c', 'exec "$HOME/bin/wor
 [[hints.enabled]]
 command = "open"
 hyperlinks = true
-regex = "(https:|http:|file:|file-line-column:|git:|ssh:|ftp:)[^\u0000-\u001F\u007F-<>\"\\s{-}\\^⟨⟩`]+"
+regex = "(https:|http:|file:|file-line-column:|git:|ssh:|ftp:)[^\u0000-\u001F\u007F-<>\"\\s{-}\\^⟨⟩`]*[^\u0000-\u001F\u007F-<>\"\\s{-}\\^⟨⟩`.,;:!?)\\]}'\"]"
 
 [hints.enabled.binding]
 key = "Period"
@@ -275,7 +275,7 @@ mods = "Command"
 [[hints.enabled]]
 dan_openable = true
 command = { program = "/bin/sh", args = ['-c', 'exec "$HOME/bin/wormhole" open --no-create "$0"'] }
-regex = '((~|\.{1,2})?/[A-Za-z0-9._~/+-]+|[A-Za-z0-9._~+-]+/[A-Za-z0-9._~/+-]+|[A-Za-z0-9_+-]+\.[A-Za-z0-9]+)(\([0-9]+\)|:[0-9]+-[0-9]+|(:[0-9]+){0,2})'
+regex = '((~|\.{1,2})?/[A-Za-z0-9._~/+-]*[A-Za-z0-9_~/+-]|[A-Za-z0-9._~+-]+/[A-Za-z0-9._~/+-]*[A-Za-z0-9_~/+-]|[A-Za-z0-9_+-]+\.[A-Za-z0-9]+)(\([0-9]+\)|:[0-9]+-[0-9]+|(:[0-9]+){0,2})'
 
 [hints.enabled.binding]
 key = "Period"
