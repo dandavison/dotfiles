@@ -123,7 +123,7 @@ trust_level = "trusted"
 [projects."/Users/dan/worktrees/temporal/rippling/temporal"]
 trust_level = "trusted"
 
-[projects."/Users/dan/src/gitu"]
+[projects."/Users/dan/src/delta-tui"]
 trust_level = "trusted"
 
 [projects."/Users/dan/src/reduct"]
