@@ -95,8 +95,8 @@ When writing content destined for GitHub (issues, PR descriptions, comments) see
 wormhole is my tmux-based git worktree manager: it opens projects and
 tasks (one worktree per branch) in tmux windows and my editor. Run
 `wormhole -h` (and `wormhole <subcommand> -h`) for usage. Never run `git worktree add` with a
-branch name: create worktrees that hold a branch with `wormhole open <repo>:<branch>`, which puts
-them under ~/worktrees/<repo>/<branch>/<repo>. For a throwaway worktree use `git worktree add
+branch name: create worktrees that hold a branch with `wormhole project create <repo>:<branch>`,
+which prints the worktree path. For a throwaway worktree use `git worktree add
 --detach` in the scratchpad directory. Output all
 code links in wormhole format:
 [file.go:123](http://wormhole:7117/file/{absolute_path}:{line}?land-in=editor).
