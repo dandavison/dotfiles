@@ -1,0 +1,11 @@
+{
+  "identity-instructions": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "agent agy-session-start",
+        "timeout": 10
+      }
+    ]
+  }
+}
