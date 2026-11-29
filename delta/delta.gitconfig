@@ -18,7 +18,11 @@
     
 
 [delta]
-    features = dan tui tui-status-light line-numbers comments difftastic
+    features = dan tui line-numbers difftastic
+    # Colours for the terminal's background. The mode comes from themes/current.gitconfig,
+    # which `theme` writes.
+    light-features = tui-status-light comments-light
+    dark-features = tui-status-dark comments-dark
     width = variable
     navigate = true
     hyperlinks = true
@@ -76,6 +80,19 @@
     cursor-style = "#0550ae"
     selection-bar-style = dim "#0550ae"
 
+# tui-status-light's colours for a dark terminal, from GitHub's dark theme.
+[delta "tui-status-dark"]
+    section-header-style = bold "#79c0ff"
+    hash-style = "#8b949e"
+    branch-style = "#3fb950"
+    remote-style = "#f85149"
+    tag-style = "#d2a8ff"
+    author-style = "#58a6ff"
+    age-style = italic "#8b949e"
+    file-header-style = "#8b949e"
+    cursor-style = "#79c0ff"
+    selection-bar-style = dim "#79c0ff"
+
 [delta "dan-light"]
     minus-style = normal "#ffe9e9"
     minus-emph-style = normal "#ffd0d0"
@@ -102,11 +119,10 @@
     side-by-side = false
     line-numbers-left-format = ""
 
-# PR review comments in delta --tui. delta itself does not use these options.
-# They are in a feature rather than in [delta] so that a feature turned on
-# later, such as comments-compact, can change them. The background suits a
-# light terminal.
-[delta "comments"]
+# PR review comments in delta --tui, for a light terminal. delta itself does not
+# use these options. They are in a feature rather than in [delta] so that a
+# feature turned on later, such as comments-compact, can change them.
+[delta "comments-light"]
     comment-style = normal "#eef3fb"
     comment-author-style = bold "#0550ae"
     comment-timestamp-style = italic "#6e7781"
