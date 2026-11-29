@@ -98,8 +98,8 @@ tasks (one worktree per branch) in tmux windows and my editor. Run
 branch name: create worktrees that hold a branch with `wormhole project create <repo>:<branch>`,
 which prints the worktree path. For a throwaway worktree use `git worktree add
 --detach` in the scratchpad directory. Output all
-code links in wormhole format:
-[file.go:123](http://wormhole:7117/file/{absolute_path}:{line}?land-in=editor).
+code links as `file://` links:
+[file.go:123](file://{absolute_path}#L{line}) (or `#L{start}-L{end}` for a range).
 
 When outputting text that I will copy do not quote it. This causes the claude TUI to insert vertical
 bars at the left margin which get copied.
