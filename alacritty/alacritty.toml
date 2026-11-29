@@ -245,9 +245,9 @@ style = "Regular"
 [hints]
 dan_openable_command = { program = "/bin/sh", args = ['-c', 'exec "$HOME/bin/wormhole" openable "$@"', 'sh'] }
 
-# URLs, and any OSC 8 link.
+# URLs, and any OSC 8 link. Route file:// to wormhole so editor/line links open there.
 [[hints.enabled]]
-command = "open"
+command = { program = "/bin/sh", args = ['-c', 'case "$0" in file://*) exec "$HOME/bin/wormhole" open --no-create "$0" ;; *) exec open "$0" ;; esac'] }
 hyperlinks = true
 regex = "(https:|http:|file:|file-line-column:|git:|ssh:|ftp:)[^\u0000-\u001F\u007F-<>\"\\s{-}\\^⟨⟩`]*[^\u0000-\u001F\u007F-<>\"\\s{-}\\^⟨⟩`.,;:!?)\\]}'\"]"
 
