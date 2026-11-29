@@ -18,7 +18,7 @@
     
 
 [delta]
-    features = dan tui line-numbers comments-collared-trogon difftastic
+    features = dan tui tui-status-light line-numbers comments difftastic
     width = variable
     navigate = true
     hyperlinks = true
@@ -37,7 +37,7 @@
     experimental = true
 
 [delta "tui"]
-    file-header = stat
+    file-style = diffstat
     start-folded = true
     log-args = --stat
     log-args = --date=relative
@@ -63,6 +63,18 @@
     feature-key = difftastic (
     picker-selection-line-style = normal "#1a2530"
     pr-summary-style = bold blue    
+
+[delta "tui-status-light"]
+    section-header-style = bold "#0550ae"
+    hash-style = "#57606a"
+    branch-style = "#1a7f37"
+    remote-style = "#cf222e"
+    tag-style = "#8250df"
+    author-style = "#0969da"
+    age-style = italic "#6e7781"
+    file-header-style = "#57606a"
+    cursor-style = "#0550ae"
+    selection-bar-style = dim "#0550ae"
 
 [delta "dan-light"]
     minus-style = normal "#ffe9e9"
@@ -118,7 +130,7 @@
     # While an agent works on a message about a thread (@), the box around the thread fades to
     # this and back, for at most comment-pulse-timeout seconds. Purple, which no comment state
     # uses.
-    comment-pulse-style = bold "#8250df"
+    comment-pulse-style = "#8250df"
     # comment-pulse-timeout = 600
 
 # PR review comments for a dark terminal, in GitHub's dark theme's colors.
