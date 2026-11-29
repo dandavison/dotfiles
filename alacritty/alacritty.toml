@@ -297,11 +297,13 @@ regex = '([A-Za-z0-9][A-Za-z0-9._-]*)?:[A-Za-z0-9._/-]*[A-Za-z_/-][A-Za-z0-9._/-
 enabled = true
 mods = "Command"
 
-# Launch tmux via a login shell so it resolves from PATH (GUI apps get launchd's
-# minimal PATH, which lacks Homebrew); avoids hardcoding tmux's absolute path.
+# GUI apps get launchd's minimal PATH, which lacks Homebrew. Set PATH as
+# interactive shells do before starting tmux, so that tmux resolves from PATH and
+# the tmux server (and so its popups) finds Homebrew binaries such as zsh before
+# system ones.
 [terminal.shell]
 program = "/bin/zsh"
-args = ["-l", "-c", "exec tmux new-session -A -s 0"]
+args = ["-l", "-c", "source ~/src/devenv/shell/path-macos.sh && exec tmux new-session -A -s 0"]
 
 [window]
 startup_mode = "SimpleFullscreen"
