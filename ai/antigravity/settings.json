@@ -1,5 +1,6 @@
 {
   "colorScheme": "light",
+  "model": "Gemini 4 Neon (Medium)",
   "statusLine": {
     "type": "command",
     "command": "/Users/dan/src/devenv/dotfiles/ai/antigravity/agy-statusline.sh",
@@ -16,6 +17,21 @@
     ]
   },
   "trustedWorkspaces": [
-    "/Users/dan/src/devenv/tools"
+    "/Users/dan/src/devenv/tools",
+    "/Users/dan/src/tide",
+    "/Users/dan/worktrees/wormhole/multi-branch-tasks/wormhole",
+    "/Users/dan/worktrees/delta-tui/diff-renderer-and-pager/delta-tui",
+    "/Users/dan/src/wormhole",
+    "/Users/dan/src/delta-tui",
+    "/Users/dan/worktrees/delta-tui/local-prs/delta-tui",
+    "/Users/dan/src/agent-tools",
+    "/Users/dan/src/temporalio/temporal",
+    "/Users/dan/src/temporalio-etc/log",
+    "/Users/dan/worktrees/gitu/diff-renderer-and-pager/gitu",
+    "/Users/dan/src/gitu",
+    "/Users/dan/worktrees/gitu/local-prs/gitu",
+    "/Users/dan/worktrees/temporal/stephanos--testx-ci-helpers/temporal",
+    "/Users/dan/src/devenv/dotfiles",
+    "/Users/dan/src/delta"
   ]
 }
