@@ -18,55 +18,64 @@
     
 
 [delta]
-    features = dan tui line-numbers difftastic
-    # Colours for the terminal's background. The mode comes from themes/current.gitconfig,
-    # which `theme` writes.
-    light-features = tui-status-light comments-light
-    dark-features = tui-status-dark comments-dark
-    width = variable
-    navigate = true
-    hyperlinks = true
-    wrap-max-lines = unlimited
-    relative-paths = true
-    grep-file-style = red
-    commit-decoration-style = blue ol
-    file-decoration-style="magenta ul"
     commit-style = raw
-    side-by-side-fill-empty = true
+    dark-features = tui-status-dark comments-dark
+    experimental = true
+    features = dan tui line-numbers difftastic render-markdown
     file-added-label = •
+    file-decoration-style="magenta ul"
     file-modified-label = •
     file-removed-label = •
     file-renamed-label = •
+    grep-file-style = red
+    hyperlinks = true
+    light-features = tui-status-light comments-light
+    navigate = true
     navigate-regex = ^•
-    experimental = true
+    relative-paths = true
+    side-by-side-fill-empty = true
+    width = variable
+    wrap-max-lines = unlimited
+
 
 [delta "tui"]
-    file-style = diffstat
-    start-folded = true
-    log-args = --stat
-    log-args = --date=relative
-    log-args = --pretty=commit-format
-    show-args = --pretty=commit-format-full
-    commit-regex = ^(▸|commit )
-    recent-commits-limit = 5
-    stash-list-limit = 0
     alt-editor = wormhole open
-    view = diff git diff {commit}...
+    bind = root.toggle-stage -
+    command = agent tmux select-window -t {agent-session} && tmux select-pane -t {agent-session} && tmux switch-client -t {agent-session}
     command = html {command} --color=always | delta | aha > /tmp/diff.html && open /tmp/diff.html
     command = pr-comments pr-fetch-comments
     command = pr-comments-remove pr-fetch-comments --remove
-    # send-message-command = jq -Rs . | temporal activity start --task-queue $PWD --type AgentMessage --activity-id delta-$(uuidgen) --start-to-close-timeout 1h --retry-maximum-attempts 1 --input-file /dev/stdin
-    feature-key = line-numbers L
-    feature-key = html %
-    feature-key = diff D
-    feature-key = pr-comments C
-    feature-key = pr-comments-remove R
-    feature-key = plus-minus-markers =
-    feature-key = side-by-side S
+    commit-regex = ^(▸|commit )
+    feature-key = agent >
     feature-key = comments-compact W
+    feature-key = diff D
     feature-key = difftastic (
+    feature-key = difftastic-no-tests ^
+    feature-key = html %
+    feature-key = line-numbers L
+    feature-key = plus-minus-markers =
+    feature-key = "render-markdown #"
+    feature-key = side-by-side S
+    file-style = diffstat
+    log-args = --date=relative
+    log-args = --pretty=commit-format
+    log-args = --stat
+    mouse-support = true
     picker-selection-line-style = normal "#1a2530"
     pr-summary-style = bold blue    
+    pr-summary-top-margin = 1
+    recent-commits-limit = 5
+    # send-message-command = jq -Rs . | temporal activity start --task-queue $PWD --type AgentMessage --activity-id delta-$(uuidgen) --start-to-close-timeout 1h --retry-maximum-attempts 1 --input-file /dev/stdin
+    show-args = --pretty=commit-format-full
+    start-folded = true
+    stash-list-limit = 0
+    status-log-args = --pretty=commit-format-oneline
+    view = diff git diff {commit}...
+
+
+[delta "tui-status-log"]
+    commit-decoration-style = none
+
 
 [delta "tui-status-light"]
     section-header-style = bold "#0550ae"
@@ -102,6 +111,7 @@
 
 
 [delta "dan"]
+    commit-decoration-style = blue ol
     hyperlinks-file-link-format = "http://wormhole:7117/file/{path}:{line}?land-in=editor"
     line-numbers = true
     side-by-side = hunk,140
@@ -146,7 +156,7 @@
     # While an agent works on a message about a thread (@), the box around the thread fades to
     # this and back, for at most comment-pulse-timeout seconds. Purple, which no comment state
     # uses.
-    comment-pulse-style = "#8250df"
+    comment-pulse-style = "#dfffe0"
     # comment-pulse-timeout = 600
 
 # PR review comments for a dark terminal, in GitHub's dark theme's colors.

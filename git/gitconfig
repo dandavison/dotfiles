@@ -76,6 +76,8 @@ date = relative
 commit-format = tformat:%n%n▸ %h %C(blue)%an %C(blue)%ar%C(auto)%d%C(reset)%n%n    %C(green)%s%C(auto)
 # With whole message; shared by gs and delta tui's commit view.
 commit-format-full = tformat:%n%n▸ %h %C(blue)%an %C(blue)%ar%C(auto)%d%C(reset)%n%n%w(0,4,4)%C(green)%s%C(reset)%n%+b
+# One-line version for delta tui's status recent commits.
+commit-format-oneline = tformat:▸ %h%C(auto)%d %C(green)%s %C(blue)%an %ar%C(reset)
 
 [merge]
 conflictstyle = zdiff3
