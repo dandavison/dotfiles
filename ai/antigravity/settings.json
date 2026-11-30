@@ -1,5 +1,10 @@
 {
   "colorScheme": "light",
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/dan/src/devenv/dotfiles/ai/antigravity/agy-statusline.sh",
+    "enabled": true
+  },
   "permissions": {
     "allow": [
       "command(*)",
