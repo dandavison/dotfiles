@@ -28,10 +28,6 @@
     file-renamed-label = •
     grep-file-style = red
     hyperlinks = true
-    markdown-renderer-command = mdcat
-    markdown-renderer-command = --paging=never
-    markdown-renderer-command = --ansi
-    markdown-renderer-command = --hard-breaks
     navigate = true
     navigate-regex = ^•
     relative-paths = true
@@ -42,9 +38,11 @@
 
 [delta "dark"]
     features = tui-status-dark comments-dark
+    markdown-renderer-command = --dark
 
 [delta "light"]
     features = tui-status-light comments-light
+    markdown-renderer-command = --light
 
 [delta "tui"]
     alt-editor = wormhole open
@@ -68,6 +66,10 @@
     log-args = --date=relative
     log-args = --pretty=commit-format
     log-args = --stat
+    markdown-renderer-command = mdcat
+    markdown-renderer-command = --paging=never
+    markdown-renderer-command = --ansi
+    markdown-renderer-command = --hard-breaks
     # mouse-support = true
     picker-selection-line-style = normal "#1a2530"
     pr-summary-style = bold blue
