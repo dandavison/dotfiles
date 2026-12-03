@@ -15,11 +15,10 @@
 [include]
     path = /Users/dan/src/devenv/dotfiles/delta/themes.gitconfig
     path = /Users/dan/src/devenv/dotfiles/delta/delta-dark-themes.gitconfig
-    
+
 
 [delta]
     commit-style = raw
-    dark-features = tui-status-dark comments-dark
     experimental = true
     features = dan tui line-numbers difftastic render-markdown
     file-added-label = •
@@ -29,7 +28,10 @@
     file-renamed-label = •
     grep-file-style = red
     hyperlinks = true
-    light-features = tui-status-light comments-light
+    markdown-renderer-command = mdcat
+    markdown-renderer-command = --paging=never
+    markdown-renderer-command = --ansi
+    markdown-renderer-command = --hard-breaks
     navigate = true
     navigate-regex = ^•
     relative-paths = true
@@ -37,6 +39,12 @@
     width = variable
     wrap-max-lines = unlimited
 
+
+[delta "dark"]
+    features = tui-status-dark comments-dark
+
+[delta "light"]
+    features = tui-status-light comments-light
 
 [delta "tui"]
     alt-editor = wormhole open
@@ -62,7 +70,7 @@
     log-args = --stat
     # mouse-support = true
     picker-selection-line-style = normal "#1a2530"
-    pr-summary-style = bold blue    
+    pr-summary-style = bold blue
     pr-summary-top-margin = 2
     recent-commits-limit = 5
     # send-message-command = jq -Rs . | temporal activity start --task-queue $PWD --type AgentMessage --activity-id delta-$(uuidgen) --start-to-close-timeout 1h --retry-maximum-attempts 1 --input-file /dev/stdin
@@ -75,7 +83,6 @@
 
 [delta "tui-status-log"]
     commit-decoration-style = none
-
 
 [delta "tui-status-light"]
     section-header-style = bold "#0550ae"
