@@ -82,9 +82,9 @@ if [ -z "$name" ] && [ -n "$ai_title" ]; then
   name="$ai_title"
   [ ${#name} -gt 24 ] && name="${name:0:23}…"
 fi
-name="claude${name:+: $name}"
 
-[ -n "$effort" ] && model="$model ($effort)"
+[ -n "$effort" ] && model="${model:+$model }($effort)"
+model="claude${model:+ $model}"
 case "$model_id" in
   *opus*) model_color=$dim ;;
   *) model_color=$red ;;
@@ -140,19 +140,26 @@ if [ -n "$cwd" ] && command -v wormhole >/dev/null 2>&1; then
     | jq -r 'if .branch then "\(.name):\(.branch)" else .name end' 2>/dev/null)
 fi
 
-{ printf '\033]0;%s\007' "$name" > /dev/tty; } 2>/dev/null   # tab/pane title
+{ printf '\033]0;%s\007' "${name:-claude}" > /dev/tty; } 2>/dev/null   # tab/pane title
 
 # wormhole task, then session identity, then run stats — each stat its own
 # "│"-separated field so the busiest/most-variable info sits at the end.
-identity="$bold$link_open$name$link_close$reset  $dim#$session_code$reset"
+if [ -n "$name" ]; then
+  identity="$bold$link_open$name$link_close$reset"
+  [ -n "$session_code" ] && identity="$identity  $dim#$session_code$reset"
+elif [ -n "$session_code" ]; then
+  identity="$dim$link_open#$session_code$link_close$reset"
+else
+  identity=""
+fi
 
 line=""
-[ -n "$task" ] && line="$cyan$task$reset | "
-line="$line$identity"
-[ -n "$turns" ] && line="$line │ $dim$turns$reset"
-[ -n "$sources" ] && line="$line │ $cyan$sources$reset"
+[ -n "$task" ] && line="$cyan$task$reset"
+[ -n "$identity" ] && line="${line:+$line | }$identity"
+[ -n "$turns" ] && line="${line:+$line │ }$dim$turns$reset"
+[ -n "$sources" ] && line="${line:+$line │ }$cyan$sources$reset"
 
-[ -n "$model" ] && line="$line │ $model_color$model$reset"
+line="${line:+$line │ }$model_color$model$reset"
 billing="${cost:+$dim$cost$reset}${cost:+${payer:+ }}$payer"
 [ -n "$billing" ] && line="$line │ $billing"
 [ -n "$ctx" ] && line="$line │ $ctx"

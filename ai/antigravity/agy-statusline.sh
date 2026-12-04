@@ -40,7 +40,6 @@ eval "$(jq -r '
 if [ -n "$name" ] && [ ${#name} -gt 28 ]; then
   name="${name:0:27}…"
 fi
-name="agy${name:+: $name}"
 
 session_code=${session_id:0:8}
 
@@ -52,6 +51,7 @@ if [ -n "$cwd" ] && command -v wormhole >/dev/null 2>&1; then
 fi
 
 [ -n "$mode" ] && model="${model:+$model }[$mode]"
+model="agy${model:+ $model}"
 
 ctx=""
 if [ -n "$ctx_text" ]; then
@@ -78,13 +78,14 @@ bg=""
 [ "${running_subagents:-0}" -gt 0 ] && bg="${bg:+$bg }${running_subagents}ag"
 [ "${task_count:-0}" -gt 0 ] && bg="${bg:+$bg }${task_count}bg"
 
-identity="$bold$name$reset"
-[ -n "$session_code" ] && identity="$identity  $dim#$session_code$reset"
+identity=""
+[ -n "$name" ] && identity="$bold$name$reset"
+[ -n "$session_code" ] && identity="${identity:+$identity  }$dim#$session_code$reset"
 
 line=""
-[ -n "$task" ] && line="$cyan$task$reset | "
-line="$line$identity"
-[ -n "$model" ] && line="$line │ $dim$model$reset"
+[ -n "$task" ] && line="$cyan$task$reset"
+[ -n "$identity" ] && line="${line:+$line | }$identity"
+line="${line:+$line │ }$dim$model$reset"
 billing="${cost:+$dim$cost$reset}${cost:+${payer:+ }}$payer"
 [ -n "$billing" ] && line="$line │ $billing"
 [ -n "$ctx" ] && line="$line │ $ctx"
