@@ -16,7 +16,7 @@ name=$(echo "$input" | jq -r '.conversation_title // empty')
 if [ -n "$name" ] && [ ${#name} -gt 28 ]; then
   name="${name:0:27}…"
 fi
-[ -z "$name" ] && name="agy"
+name="agy${name:+: $name}"
 
 session_id=$(echo "$input" | jq -r '.conversation_id // .session_id // empty')
 session_code=${session_id:0:8}

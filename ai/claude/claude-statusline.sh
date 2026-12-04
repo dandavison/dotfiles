@@ -26,7 +26,7 @@ if [ -z "$name" ] && [ -n "$transcript" ]; then
   name=$(jq -r 'select(.type=="ai-title") | .aiTitle' "$transcript" 2>/dev/null | tail -1)
   [ ${#name} -gt 24 ] && name="${name:0:23}…"
 fi
-[ -z "$name" ] && name="claude"
+name="claude${name:+: $name}"
 
 # Wall-clock time of the last user-submitted turn (not tool results,
 # interruptions, or other synthetic transcript entries) — absolute, not
