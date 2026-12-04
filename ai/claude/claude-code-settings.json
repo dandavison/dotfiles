@@ -70,5 +70,12 @@
   "feedbackSurveyState": {
     "lastShownTime": 1753986113236
   },
-  "mcpServers": {}
+  "mcpServers": {},
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  }
 }
