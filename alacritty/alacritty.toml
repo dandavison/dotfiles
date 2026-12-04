@@ -97,6 +97,15 @@ chars = "\u0002["
 key = "Q"
 mods = "Command"
 
+# Alacritty doesn't implement xterm modifyOtherKeys (\e[>4;2m), which tmux sends for extkeys,
+# so send the CSI u sequence for Shift+Enter directly. tmux parses it as S-Enter and forwards
+# \e[13;2u to panes that opt into extended keys (agy, delta-tui, claude) while keeping it
+# distinct from Alt+Enter (\e\r).
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B[13;2u"
+
 # micro editor: Cmd-<key> -> raw escape sequences bound in micro/bindings.json.
 #
 # micro can only register a raw sequence that starts with ESC
