@@ -97,11 +97,6 @@ chars = "\u0002["
 key = "Q"
 mods = "Command"
 
-[[keyboard.bindings]]
-key = "Return"
-mods = "Shift"
-chars = "\u001B\r"
-
 # micro editor: Cmd-<key> -> raw escape sequences bound in micro/bindings.json.
 #
 # micro can only register a raw sequence that starts with ESC
