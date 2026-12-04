@@ -1,7 +1,7 @@
 #!/bin/bash
-# Claude Code status line: show the conversation name in the footer and the
-# terminal tab/pane title. Prefers an explicit session name (--name / /rename),
-# falling back to the auto-generated ai-title from the transcript, truncated.
+# Claude Code status line: show the conversation name in the footer. Prefers an
+# explicit session name (--name / /rename), falling back to the auto-generated
+# ai-title from the transcript, truncated.
 input=$(cat)
 
 bold=$'\033[1m'
@@ -139,8 +139,6 @@ if [ -n "$cwd" ] && command -v wormhole >/dev/null 2>&1; then
   task=$(cd "$cwd" 2>/dev/null && timeout 0.5 wormhole project show -o json 2>/dev/null \
     | jq -r 'if .branch then "\(.name):\(.branch)" else .name end' 2>/dev/null)
 fi
-
-{ printf '\033]0;%s\007' "${name:-claude}" > /dev/tty; } 2>/dev/null   # tab/pane title
 
 # wormhole task, then session identity, then run stats — each stat its own
 # "│"-separated field so the busiest/most-variable info sits at the end.
