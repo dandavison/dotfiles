@@ -80,7 +80,10 @@ esac
 if [ -n "$ANTHROPIC_API_KEY" ]; then
   payer="${yellow}api-key$reset"
 else
-  email=$(jq -r '.oauthAccount.emailAddress // empty' "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null)
+  IFS=$'\t' read -r email billing_type < <(
+    jq -r '[.oauthAccount.emailAddress // "", .oauthAccount.billingType // ""] | @tsv' \
+      "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null
+  )
   # The default store is the work account's; any other store is personal.
   if [ -z "$CLAUDE_CONFIG_DIR" ]; then store=temporal; else store=personal; fi
   case "$email" in
@@ -93,7 +96,11 @@ else
   elif [ "$login" = personal ]; then
     payer="$bold${yellow}personal$reset"
   elif [ "$login" = temporal ]; then
-    payer="${dim}temporal$reset"
+    case "$billing_type" in
+      usage_based) payer="${dim}temporal (console)$reset" ;;
+      *subscription*) payer="${dim}temporal (sub)$reset" ;;
+      *) payer="${dim}temporal$reset" ;;
+    esac
   else
     payer=""
   fi
