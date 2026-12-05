@@ -42,7 +42,7 @@
   },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": false
   },
   "feedbackSurveyRate": 0,
   "spinnerTipsEnabled": true,
