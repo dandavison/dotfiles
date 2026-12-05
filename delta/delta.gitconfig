@@ -35,14 +35,15 @@
     width = variable
     wrap-max-lines = unlimited
 
+[delta "cat"]
+    line-numbers = false
+    file-style = omit
 
 [delta "dark"]
-    features = tui-status-dark comments-dark
-    markdown-renderer-command = --dark
+    features = tui-dark comments-dark
 
 [delta "light"]
-    features = tui-status-light comments-light
-    markdown-renderer-command = --light
+    features = tui-light comments-light
 
 [delta "tui"]
     alt-editor = wormhole open
@@ -56,7 +57,6 @@
     feature-key = agent >
     feature-key = diff D
     feature-key = difftastic (
-    feature-key = difftastic-no-tests ^
     feature-key = html %
     feature-key = line-numbers L
     feature-key = plus-minus-markers =
@@ -66,12 +66,7 @@
     log-args = --date=relative
     log-args = --pretty=commit-format
     log-args = --stat
-    markdown-renderer-command = mdcat
-    markdown-renderer-command = --paging=never
-    markdown-renderer-command = --ansi
-    markdown-renderer-command = --hard-breaks
     # mouse-support = true
-    picker-selection-line-style = normal "#1a2530"
     pr-summary-style = bold blue
     pr-summary-top-margin = 2
     recent-commits-limit = 5
@@ -86,7 +81,7 @@
 [delta "tui-status-log"]
     commit-decoration-style = none
 
-[delta "tui-status-light"]
+[delta "tui-light"]
     section-header-style = bold "#0550ae"
     hash-style = "#57606a"
     branch-style = "#1a7f37"
@@ -97,9 +92,10 @@
     file-header-style = "#57606a"
     cursor-style = "#0550ae"
     selection-bar-style = dim "#0550ae"
+    picker-selection-line-style = normal "#ddf4ff"
 
-# tui-status-light's colours for a dark terminal, from GitHub's dark theme.
-[delta "tui-status-dark"]
+# tui-light's colours for a dark terminal, from GitHub's dark theme.
+[delta "tui-dark"]
     section-header-style = bold "#79c0ff"
     hash-style = "#8b949e"
     branch-style = "#3fb950"
@@ -110,6 +106,7 @@
     file-header-style = "#8b949e"
     cursor-style = "#79c0ff"
     selection-bar-style = dim "#79c0ff"
+    picker-selection-line-style = normal "#1a2530"
 
 [delta "dan-light"]
     minus-style = normal "#ffe9e9"
