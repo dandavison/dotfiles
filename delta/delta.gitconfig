@@ -39,6 +39,15 @@
     line-numbers = false
     file-style = omit
 
+
+# [delta "rgi"]
+#     rgi-preview-window = up,50%,~3,noinfo,+{2}-10
+#     rgi-editor = zed
+#     rgi-alt-editor = wormhole
+#     rgi-fzf-opts = --border=rounded
+#     rgi-preview-raw = false
+
+
 [delta "dark"]
     features = tui-dark comments-dark
 
@@ -48,6 +57,7 @@
 [delta "tui"]
     alt-editor = wormhole open
     bind = root.toggle-stage -
+    bind = root.discard k
     bind = comment-editor.comment-submit-and-message alt+enter
     command = agent tmux select-window -t {agent-session} && tmux select-pane -t {agent-session} && tmux switch-client -t {agent-session}
     command = html {command} --color=always | delta | aha > /tmp/diff.html && open /tmp/diff.html
