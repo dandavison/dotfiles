@@ -11,6 +11,7 @@ green=$'\033[32m'
 yellow=$'\033[33m'
 red=$'\033[31m'
 reset=$'\033[0m'
+orange=$'\033[38;2;217;119;87m'   # Claude brand color
 
 transcript=$(echo "$input" | jq -r '.transcript_path // empty')
 [ -f "$transcript" ] || transcript=""
@@ -26,7 +27,8 @@ if [ -z "$name" ] && [ -n "$transcript" ]; then
   name=$(jq -r 'select(.type=="ai-title") | .aiTitle' "$transcript" 2>/dev/null | tail -1)
   [ ${#name} -gt 24 ] && name="${name:0:23}…"
 fi
-name="claude${name:+: $name}"
+title=$name
+name="claude${title:+: $title}"
 
 # Wall-clock time of the last user-submitted turn (not tool results,
 # interruptions, or other synthetic transcript entries) — absolute, not
@@ -151,7 +153,7 @@ fi
 
 # wormhole task, then session identity, then run stats — each stat its own
 # "│"-separated field so the busiest/most-variable info sits at the end.
-identity="$bold$link_open$name$link_close$reset  $dim#$session_code$reset"
+identity="$bold$link_open${orange}claude$reset$bold${title:+: $title}$link_close$reset  $dim#$session_code$reset"
 
 line=""
 [ -n "$task" ] && line="$cyan$task$reset | "

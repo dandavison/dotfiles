@@ -9,6 +9,7 @@ green=$'\033[32m'
 yellow=$'\033[33m'
 red=$'\033[31m'
 reset=$'\033[0m'
+blue=$'\033[38;2;66;133;244m'   # Antigravity brand color
 
 cwd=$(echo "$input" | jq -r '.cwd // .workspace.current_dir // empty')
 
@@ -16,7 +17,6 @@ name=$(echo "$input" | jq -r '.conversation_title // empty')
 if [ -n "$name" ] && [ ${#name} -gt 28 ]; then
   name="${name:0:27}…"
 fi
-name="agy${name:+: $name}"
 
 session_id=$(echo "$input" | jq -r '.conversation_id // .session_id // empty')
 session_code=${session_id:0:8}
@@ -90,7 +90,7 @@ running_subagents=$(echo "$input" | jq -r '[.subagents[]? | select(.status == "r
 [ "${running_subagents:-0}" -gt 0 ] && bg="${bg:+$bg }${running_subagents}ag"
 [ "${task_count:-0}" -gt 0 ] && bg="${bg:+$bg }${task_count}bg"
 
-identity="$bold$name$reset"
+identity="$bold${blue}agy$reset$bold${name:+: $name}$reset"
 [ -n "$session_code" ] && identity="$identity  $dim#$session_code$reset"
 
 line=""
