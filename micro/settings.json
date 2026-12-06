@@ -4,6 +4,7 @@
     "cursorline": false,
     "reload": "auto",
     "ruler": false,
+    "softwrap": true,
     "statusformatr": "",
     "xterm": true
 }
