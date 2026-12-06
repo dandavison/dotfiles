@@ -76,11 +76,12 @@
     log-args = --date=relative
     log-args = --pretty=commit-format
     log-args = --stat
-    # mouse-support = true
+    mouse-support = true
     pr-summary-style = bold blue
     pr-summary-top-margin = 2
     recent-commits-limit = 5
     # send-message-command = jq -Rs . | temporal activity start --task-queue $PWD --type AgentMessage --activity-id delta-$(uuidgen) --start-to-close-timeout 1h --retry-maximum-attempts 1 --input-file /dev/stdin
+    send-message-command = agent sessions dispatch --from-delta --background
     show-args = --pretty=commit-format-full
     start-folded = true
     stash-list-limit = 0
