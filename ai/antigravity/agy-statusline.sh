@@ -62,6 +62,19 @@ if [ -n "$cost_usd" ]; then
   cost=$(printf '$%.2f' "$cost_usd")
 fi
 
+# AI credits are not in the statusline input. Fetching them takes ~1.5s, so the
+# value shown comes from a cache refreshed in the background and may be up to a
+# minute stale (and is absent on the very first render).
+credits_cache="${XDG_CACHE_HOME:-$HOME/.cache}/agy-statusline/credits"
+mkdir -p "${credits_cache%/*}"
+if [ -z "$(find "$credits_cache" -mmin -1 2>/dev/null)" ]; then
+  touch "$credits_cache"
+  (timeout 20 agy -p /credits --output-format json 2>/dev/null \
+    | jq -r '.command.data.remaining_credits // empty' > "$credits_cache.tmp" \
+    && mv "$credits_cache.tmp" "$credits_cache") >/dev/null 2>&1 &
+fi
+credits=$(head -1 "$credits_cache" 2>/dev/null)
+
 email=$(echo "$input" | jq -r '.email // empty')
 payer=""
 case "$email" in
@@ -85,6 +98,7 @@ line=""
 line="$line$identity"
 [ -n "$model" ] && line="$line │ $dim$model$reset"
 billing="${cost:+$dim$cost$reset}${cost:+${payer:+ }}$payer"
+[ -n "$credits" ] && billing="${billing:+$billing }${dim}${credits}cr$reset"
 [ -n "$billing" ] && line="$line │ $billing"
 [ -n "$ctx" ] && line="$line │ $ctx"
 [ -n "$bg" ] && line="$line │ $yellow$bg$reset"
